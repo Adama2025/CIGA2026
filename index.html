@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire - Président Mouhamed Mbaye</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0d3b66;
+            --secondary-blue: #1d6ca2;
+            --light-blue: #e6f2ff;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --dark-gray: #333333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --error: #dc3545;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            display: flex;
+            min-height: 80vh;
+            margin-top: 30px;
+            gap: 30px;
+        }
+
+        .form-section {
+            flex: 1;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            padding: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .president-section {
+            flex: 0 0 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* President Photo Styles */
+        .president-photo {
+            width: 300px;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 5px solid var(--white);
+            position: relative;
+            opacity: 0.9;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .president-photo:hover {
+            transform: scale(1.02);
+            opacity: 1;
+        }
+
+        .president-photo::after {
+            content: "PROBITÉ";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(13, 59, 102, 0.9), transparent);
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px 10px 10px;
+            letter-spacing: 2px;
+        }
+
+        .president-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .president-quote {
+            margin-top: 20px;
+            text-align: center;
+            font-style: italic;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            max-width: 300px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Form Styles */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(29, 108, 162, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 59, 102, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d4e6ff;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-blue);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary-blue);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+
+        .step.completed:not(:last-child)::after {
+            background-color: var(--primary-blue);
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #777;
+            z-index: 2;
+        }
+
+        .step.completed .step-circle {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .step.active .step-circle {
+            background-color: var(--secondary-blue);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(29, 108, 162, 0.2);
+        }
+
+        .step-label {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            text-align: center;
+            max-width: 500px;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid var(--light-blue);
+            border-top: 8px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .loading-content p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+        }
+
+        .user-id-display {
+            background-color: var(--light-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+        }
+
+        /* Modal for success message */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .modal h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .modal p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-error {
+            border-color: var(--error) !important;
+        }
+
+        /* Success Page */
+        .success-page {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-page.active {
+            display: block;
+        }
+
+        .success-image {
+            width: 300px;
+            height: 400px;
+            margin: 0 auto 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .success-slogan {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .success-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark-gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .president-section {
+                flex: none;
+                margin-top: 30px;
+            }
+            
+            .president-photo {
+                width: 250px;
+                height: 330px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .form-section {
+                padding: 20px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .step-indicator {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .step {
+                flex: none;
+                width: calc(50% - 15px);
+            }
+            
+            .success-image {
+                width: 250px;
+                height: 350px;
+            }
+            
+            .success-slogan {
+                font-size: 2rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Création de votre compte</h3>
+            <p>Vérification de vos informations...</p>
+            <p>Génération de votre ID personnel...</p>
+            <div class="user-id-display" id="loading-user-id"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Questionnaire CIGA</h1>
+                    <p>Président Mouhamed Mbaye & Bureau des Étudiants</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div id="user-id-display" style="display: none;">
+                    <span style="font-weight: bold; background-color: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 4px;">
+                        Votre ID: <span id="user-id"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Main Form (initially visible) -->
+        <div id="main-form">
+            <div class="main-content">
+                <!-- Form Section -->
+                <section class="form-section">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    
+                    <!-- Step Indicator -->
+                    <div class="step-indicator">
+                        <div class="step completed" id="step1-indicator">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Profil</div>
+                        </div>
+                        <div class="step" id="step2-indicator">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Problèmes</div>
+                        </div>
+                        <div class="step" id="step3-indicator">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Engagement</div>
+                        </div>
+                        <div class="step" id="step4-indicator">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Contact</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Steps -->
+                    <form id="questionnaire-form">
+                        <!-- Step 1: Profile -->
+                        <div class="form-step active" id="step1">
+                            <h2><i class="fas fa-user-circle"></i> Création de votre profil</h2>
+                            <p class="form-description">Veuillez saisir vos informations personnelles pour accéder au questionnaire.</p>
+                            
+                            <div class="form-group">
+                                <label for="firstName">Prénom *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                                <div class="error-message" id="firstName-error">Veuillez entrer votre prénom.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Nom *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                                <div class="error-message" id="lastName-error">Veuillez entrer votre nom.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="filiere">Filière *</label>
+                                <select id="filiere" name="filiere" required>
+                                    <option value="">Sélectionnez votre filière</option>
+                                    <option value="Genie Civil">Génie Civil</option>
+                                    <option value="Informatique">Informatique</option>
+                                    <option value="Restauration">Restauration</option>
+                                    <option value="Secretariat Medical">Secrétariat Médical</option>
+                                    <option value="Multimedia">Multimédia</option>
+                                    <option value="Comptabilite Gestion">Comptabilité & Gestion</option>
+                                    <option value="Electromecanique">Électromécanique</option>
+                                    <option value="Electrique">Électrique</option>
+                                </select>
+                                <div class="error-message" id="filiere-error">Veuillez sélectionner votre filière.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="niveau">Niveau *</label>
+                                <select id="niveau" name="niveau" required>
+                                    <option value="">Sélectionnez votre niveau</option>
+                                    <option value="L1">L1</option>
+                                    <option value="L2">L2</option>
+                                    <option value="L3">L3</option>
+                                    <option value="M1">M1</option>
+                                    <option value="M2">M2</option>
+                                </select>
+                                <div class="error-message" id="niveau-error">Veuillez sélectionner votre niveau.</div>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <div></div> <!-- Empty div for spacing -->
+                                <button type="button" class="btn btn-primary" id="create-account">
+                                    Créer mon compte <i class="fas fa-user-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Problems & Priorities -->
+                        <div class="form-step" id="step2">
+                            <h2><i class="fas fa-exclamation-circle"></i> Problèmes & Priorités</h2>
+                            <p class="form-description">Aidez-nous à identifier les problèmes et à définir les priorités pour améliorer la vie à CIGA.</p>
+                            
+                            <div class="form-group">
+                                <label for="mainProblem">Quel est le principal problème que tu rencontres à CIGA ? *</label>
+                                <textarea id="mainProblem" name="mainProblem" required placeholder="Décrivez le principal problème que vous rencontrez..."></textarea>
+                                <div class="error-message" id="mainProblem-error">Veuillez décrire le principal problème.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Quel domaine doit être prioritaire ? *</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="priority1" name="priority" value="Vie étudiante" required>
+                                        <label for="priority1">Vie étudiante</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="priority2" name="priority" value="Réussite académique">
+                                        <label for="priority2">Réussite académique</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="priority3" name="priority" value="Communication">
+                                        <label for="priority3">Communication</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="priority4" name="priority" value="Bien-être / santé">
+                                        <label for="priority4">Bien-être / santé</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="priority5" name="priority" value="Autre">
+                                        <label for="priority5">Autre (à préciser)</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="priority-error">Veuillez sélectionner une priorité.</div>
+                                
+                                <div id="other-priority-container" style="display: none; margin-top: 15px;">
+                                    <input type="text" id="other-priority" placeholder="Précisez votre priorité...">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bdeActivity">Quelle activité ou action aimerais-tu voir en priorité au BDE ? *</label>
+                                <textarea id="bdeActivity" name="bdeActivity" required placeholder="Décrivez l'activité ou action que vous souhaiteriez voir..."></textarea>
+                                <div class="error-message" id="bdeActivity-error">Veuillez décrire une activité prioritaire.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="suggestion">As-tu une suggestion concrète à proposer ?</label>
+                                <textarea id="suggestion" name="suggestion" placeholder="Votre suggestion..."></textarea>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary" id="prev-step2">
+                                    <i class="fas fa-arrow-left"></i> Précédent
+                                </button>
+                                <button type="button" class="btn btn-primary" id="next-step2">
+                                    Suivant <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Student Engagement -->
+                        <div class="form-step" id="step3">
+                            <h2><i class="fas fa-hands-helping"></i> Engagement des Étudiants</h2>
+                            <p class="form-description">Votre implication est essentielle pour construire une vie étudiante dynamique à CIGA.</p>
+                            
+                            <div class="form-group">
+                                <label>Serais-tu prêt(e) à : *</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="engagement1" name="engagement" value="Rejoindre un club" required>
+                                        <label for="engagement1">Rejoindre un club</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="engagement2" name="engagement" value="Aider lors des activités">
+                                        <label for="engagement2">Aider lors des activités</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="engagement3" name="engagement" value="Intégrer le BDE">
+                                        <label for="engagement3">Intégrer le BDE</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="engagement4" name="engagement" value="Suivre les activités">
+                                        <label for="engagement4">Simplement suivre les activités</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="engagement-error">Veuillez sélectionner une option d'engagement.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bdeImpact">Si le BDE fonctionnait bien, qu'est-ce qui changerait pour vous ? *</label>
+                                <textarea id="bdeImpact" name="bdeImpact" required placeholder="Décrivez ce qui changerait pour vous..."></textarea>
+                                <div class="error-message" id="bdeImpact-error">Veuillez décrire ce qui changerait pour vous.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="tradition">Quelle activité aimeriez-vous voir devenir une tradition à CIGA ? *</label>
+                                <textarea id="tradition" name="tradition" required placeholder="Décrivez l'activité traditionnelle que vous aimeriez..."></textarea>
+                                <div class="error-message" id="tradition-error">Veuillez décrire une activité traditionnelle.</div>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary" id="prev-step3">
+                                    <i class="fas fa-arrow-left"></i> Précédent
+                                </button>
+                                <button type="button" class="btn btn-primary" id="next-step3">
+                                    Suivant <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Contact & Preferences -->
+                        <div class="form-step" id="step4">
+                            <h2><i class="fas fa-envelope"></i> Contact & Préférences</h2>
+                            <p class="form-description>">Partagez vos préférences et une adresse email si vous souhaitez être recontacté(e).</p>
+                            
+                            <div class="form-group">
+                                <label for="values">Quelles valeurs doivent guider un bon BDE selon vous ? *</label>
+                                <textarea id="values" name="values" required placeholder="Décrivez les valeurs importantes pour un BDE..."></textarea>
+                                <div class="error-message" id="values-error">Veuillez décrire les valeurs importantes.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>À quoi ressemble, pour vous, une vie étudiante réussie ? *</label>
+                                <textarea id="successfulLife" name="successfulLife" required placeholder="Décrivez votre vision d'une vie étudiante réussie..."></textarea>
+                                <div class="error-message" id="successfulLife-error">Veuillez décrire votre vision d'une vie étudiante réussie.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Sport ou culture : que préférez-vous ? *</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="preference1" name="sportCulture" value="Sport" required>
+                                        <label for="preference1">Sport</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="preference2" name="sportCulture" value="Culture">
+                                        <label for="preference2">Culture</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="preference3" name="sportCulture" value="Les deux">
+                                        <label for="preference3">Les deux</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="sportCulture-error">Veuillez sélectionner une préférence.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Adresse e-mail (facultative)</label>
+                                <input type="email" id="email" name="email" placeholder="votre.email@exemple.com">
+                                <small style="color: #666;">Permet de recontacter les étudiants volontaires</small>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary" id="prev-step4">
+                                    <i class="fas fa-arrow-left"></i> Précédent
+                                </button>
+                                <button type="button" class="btn btn-success" id="submit-form">
+                                    <i class="fas fa-paper-plane"></i> Soumettre le questionnaire
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+                
+                <!-- President Section -->
+                <section class="president-section">
+                    <div class="president-photo">
+                        <!-- President's photo with PROBITÉ slogan -->
+                        <img src="11.jpeg" alt="Président Mouhamed Mbaye">
+                    </div>
+                    <div class="president-quote">
+                        <p>"L'excellence académique et l'épanouissement étudiant sont au cœur de notre projet pour CIGA. Ensemble, construisons un avenir meilleur."</p>
+                        <p style="margin-top: 10px; font-weight: bold;">- Président Mouhamed Mbaye</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Success Page (hidden initially) -->
+        <div class="success-page" id="success-page">
+            <div class="success-image">
+                <img src="33.jpeg" alt="Président Mouhamed Mbaye">
+            </div>
+            <div class="success-slogan">PROBITÉ</div>
+            <div class="success-quote">
+                "La transparence et l'intégrité sont les fondements de notre vision pour CIGA. 
+                Nous nous engageons à bâtir un environnement académique où chaque étudiant peut 
+                s'épanouir et réussir. Notre projet pour l'avenir de l'établissement repose sur 
+                une gouvernance participative, une innovation pédagogique constante et un 
+                développement durable qui place l'étudiant au centre de toutes nos préoccupations."
+            </div>
+            <p style="font-size: 1.2rem; color: var(--primary-blue); margin-top: 30px;">
+                <strong>Merci pour votre participation!</strong><br>
+                Votre ID: <span id="final-user-id"></span>
+            </p>
+            <button class="btn btn-primary" id="back-to-home" style="margin-top: 30px;">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>Questionnaire CIGA - Président Mouhamed Mbaye & Bureau des Étudiants</p>
+            <p>© 2025 Tous droits réservés | Conçu pour améliorer la vie académique et étudiante</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const form = document.getElementById('questionnaire-form');
+        const steps = document.querySelectorAll('.form-step');
+        const progressBar = document.getElementById('progress');
+        const stepIndicators = document.querySelectorAll('.step');
+        const nextButtons = document.querySelectorAll('[id^="next-step"]');
+        const prevButtons = document.querySelectorAll('[id^="prev-step"]');
+        const submitButton = document.getElementById('submit-form');
+        const createAccountButton = document.getElementById('create-account');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const loadingUserIdElement = document.getElementById('loading-user-id');
+        const userIdDisplay = document.getElementById('user-id-display');
+        const userIdElement = document.getElementById('user-id');
+        const finalUserIdElement = document.getElementById('final-user-id');
+        const mainForm = document.getElementById('main-form');
+        const successPage = document.getElementById('success-page');
+        const backToHomeButton = document.getElementById('back-to-home');
+        
+        // Form state
+        let currentStep = 0;
+        let userId = null;
+        let userAccountCreated = false;
+        
+        // Initialize form
+        function initForm() {
+            updateProgressBar();
+            updateStepIndicators();
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentStep + 1) / steps.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Update step indicators
+        function updateStepIndicators() {
+            stepIndicators.forEach((indicator, index) => {
+                if (index < currentStep) {
+                    indicator.classList.add('completed');
+                    indicator.classList.remove('active');
+                } else if (index === currentStep) {
+                    indicator.classList.add('active');
+                    indicator.classList.remove('completed');
+                } else {
+                    indicator.classList.remove('active', 'completed');
+                }
+            });
+        }
+        
+        // Show specific step
+        function showStep(stepIndex) {
+            // Hide all steps
+            steps.forEach(step => step.classList.remove('active'));
+            
+            // Show the current step
+            steps[stepIndex].classList.add('active');
+            
+            // Update current step
+            currentStep = stepIndex;
+            
+            // Update UI
+            updateProgressBar();
+            updateStepIndicators();
+        }
+        
+        // Validate current step
+        function validateStep(stepIndex) {
+            let isValid = true;
+            
+            // Get all required fields in the current step
+            const currentStepElement = steps[stepIndex];
+            const requiredFields = currentStepElement.querySelectorAll('[required]');
+            
+            // Reset error states
+            requiredFields.forEach(field => {
+                field.classList.remove('input-error');
+                const errorElement = document.getElementById(`${field.id}-error`);
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            });
+            
+            // Validate each required field
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    // Show error
+                    field.classList.add('input-error');
+                    const errorElement = document.getElementById(`${field.id}-error`);
+                    if (errorElement) {
+                        errorElement.style.display = 'block';
+                    }
+                    isValid = false;
+                } else if (field.type === 'radio') {
+                    // For radio groups, check if any radio button is selected
+                    const radioName = field.name;
+                    const radioGroup = currentStepElement.querySelectorAll(`input[name="${radioName}"]`);
+                    const isRadioSelected = Array.from(radioGroup).some(radio => radio.checked);
+                    
+                    if (!isRadioSelected) {
+                        // Show error for the radio group
+                        const errorElement = document.getElementById(`${radioName}-error`);
+                        if (errorElement) {
+                            errorElement.style.display = 'block';
+                        }
+                        isValid = false;
+                    }
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Show loading overlay with animation
+        function showLoading() {
+            loadingOverlay.classList.add('active');
+            
+            // Animate the loading steps
+            setTimeout(() => {
+                loadingOverlay.querySelector('p:nth-child(2)').style.opacity = '0.6';
+            }, 500);
+            
+            setTimeout(() => {
+                loadingOverlay.querySelector('p:nth-child(2)').style.opacity = '1';
+                loadingOverlay.querySelector('p:nth-child(3)').style.opacity = '0.6';
+            }, 1500);
+            
+            setTimeout(() => {
+                loadingOverlay.querySelector('p:nth-child(3)').style.opacity = '1';
+                
+                // Generate user ID
+                userId = 'CIGA-' + Math.floor(100000 + Math.random() * 900000);
+                loadingUserIdElement.textContent = `Votre ID: ${userId}`;
+                loadingUserIdElement.style.display = 'block';
+                
+            }, 2500);
+            
+            setTimeout(() => {
+                hideLoading();
+                userAccountCreated = true;
+                userIdElement.textContent = userId;
+                userIdDisplay.style.display = 'block';
+                showStep(1); // Move to step 2 (questions)
+            }, 4000);
+        }
+        
+        // Hide loading overlay
+        function hideLoading() {
+            loadingOverlay.classList.remove('active');
+            // Reset loading messages
+            loadingOverlay.querySelectorAll('p').forEach(p => {
+                p.style.opacity = '1';
+            });
+            loadingUserIdElement.style.display = 'none';
+        }
+        
+        // Show success page
+        function showSuccessPage() {
+            mainForm.style.display = 'none';
+            successPage.classList.add('active');
+            finalUserIdElement.textContent = userId;
+        }
+        
+        // Handle "Other" option for priority
+        const otherPriorityRadio = document.getElementById('priority5');
+        const otherPriorityContainer = document.getElementById('other-priority-container');
+        
+        if (otherPriorityRadio) {
+            otherPriorityRadio.addEventListener('change', function() {
+                if (this.checked) {
+                    otherPriorityContainer.style.display = 'block';
+                }
+            });
+            
+            // Hide "other" input when other options are selected
+            const otherPriorityRadios = document.querySelectorAll('input[name="priority"]:not(#priority5)');
+            otherPriorityRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.checked) {
+                        otherPriorityContainer.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Create account button event handler
+        createAccountButton.addEventListener('click', function() {
+            if (validateStep(0)) {
+                showLoading();
+            } else {
+                // Scroll to the first error
+                const firstError = document.querySelector('.input-error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+        
+        // Next button event handlers
+        nextButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Check if account is created
+                if (!userAccountCreated && currentStep === 0) {
+                    alert("Veuillez d'abord créer votre compte en cliquant sur 'Créer mon compte'");
+                    return;
+                }
+                
+                const stepNumber = parseInt(this.id.replace('next-step', ''));
+                
+                if (validateStep(stepNumber - 1)) {
+                    showStep(stepNumber);
+                } else {
+                    // Scroll to the first error
+                    const firstError = document.querySelector('.input-error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        });
+        
+        // Previous button event handlers
+        prevButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const stepNumber = parseInt(this.id.replace('prev-step', ''));
+                showStep(stepNumber - 1);
+            });
+        });
+        
+        // Form submission
+        submitButton.addEventListener('click', function() {
+            if (!userAccountCreated) {
+                alert("Veuillez d'abord créer votre compte en remplissant la première étape");
+                showStep(0);
+                return;
+            }
+            
+            if (validateStep(3)) {
+                // Collect form data
+                const formData = {
+                    userId: userId,
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    filiere: document.getElementById('filiere').value,
+                    niveau: document.getElementById('niveau').value,
+                    mainProblem: document.getElementById('mainProblem').value,
+                    priority: document.querySelector('input[name="priority"]:checked').value,
+                    bdeActivity: document.getElementById('bdeActivity').value,
+                    suggestion: document.getElementById('suggestion').value,
+                    engagement: document.querySelector('input[name="engagement"]:checked').value,
+                    bdeImpact: document.getElementById('bdeImpact').value,
+                    tradition: document.getElementById('tradition').value,
+                    values: document.getElementById('values').value,
+                    successfulLife: document.getElementById('successfulLife').value,
+                    sportCulture: document.querySelector('input[name="sportCulture"]:checked').value,
+                    email: document.getElementById('email').value
+                };
+                
+                // Handle "other" priority
+                if (formData.priority === 'Autre') {
+                    formData.priority = document.getElementById('other-priority').value || 'Autre';
+                }
+                
+                // In a real application, you would send this data to a server
+                console.log('Form data submitted:', formData);
+                
+                // Show success page
+                showSuccessPage();
+            } else {
+                // Scroll to the first error
+                const firstError = document.querySelector('.input-error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+        
+        // Back to home button
+        backToHomeButton.addEventListener('click', function() {
+            // Reset the form
+            form.reset();
+            userAccountCreated = false;
+            userId = null;
+            userIdDisplay.style.display = 'none';
+            
+            // Show main form and hide success page
+            mainForm.style.display = 'block';
+            successPage.classList.remove('active');
+            
+            // Reset to step 1
+            showStep(0);
+            initForm();
+        });
+        
+        // Initialize form when page loads
+        document.addEventListener('DOMContentLoaded', initForm);
+    </script>
+</body>
+</html>
